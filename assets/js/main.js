@@ -8,7 +8,7 @@
 
   /* header border + mobile menu */
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 60);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -16,10 +16,12 @@
   const toggle = document.querySelector('.nav-toggle');
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('is-open');
+    header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     nav.classList.remove('is-open');
+    header.classList.remove('menu-open');
     toggle.setAttribute('aria-expanded', 'false');
   }));
 
@@ -46,6 +48,36 @@
     }, { threshold: .15 });
     reveals.forEach(el => ro.observe(el));
   }
+
+  /* hero slideshow */
+  const slides = [...document.querySelectorAll('.hero .slide')];
+  const bars = [...document.querySelectorAll('.hero .bar')];
+  const slideNum = document.querySelector('.slide-num');
+  const slideName = document.querySelector('.slide-name');
+  const SLIDE_MS = 6000;
+  document.querySelector('.hero').style.setProperty('--slide-ms', SLIDE_MS + 'ms');
+  let at = 0, timer = null;
+  const go = n => {
+    at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('is-on', i === at));
+    bars.forEach((b, i) => {
+      b.classList.remove('is-on');
+      b.classList.toggle('is-done', i < at);
+      b.setAttribute('aria-selected', String(i === at));
+    });
+    void bars[at].offsetWidth; // restart the progress animation
+    bars[at].classList.add('is-on');
+    slideNum.textContent = String(at + 1).padStart(2, '0');
+    slideName.textContent = slides[at].dataset.name;
+    const next = slides[(at + 1) % slides.length].querySelector('img');
+    if (next.loading === 'lazy') next.loading = 'eager';
+    if (!reduce) { clearTimeout(timer); timer = setTimeout(() => go(at + 1), SLIDE_MS); }
+  };
+  bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer); else if (!reduce) go(at);
+  });
+  go(0);
 
   /* services: one sticky preview frame that follows the active row */
   const frame = document.querySelector('.svc-frame');

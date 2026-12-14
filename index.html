@@ -22,7 +22,8 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="ACI — الصفحة الرئيسية">
-      <img src="assets/img/logo-ink.png" alt="ACI Alliance Creative International" width="176" height="33">
+      <img class="logo-ink" src="assets/img/logo-ink.png" alt="ACI Alliance Creative International" width="176" height="33">
+      <img class="logo-white" src="assets/img/logo-white.png" alt="" width="176" height="33">
     </a>
     <nav class="nav" aria-label="القائمة الرئيسية">
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
@@ -44,38 +45,47 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow mono"><span>RIYADH</span><span class="sep">/</span><span>KSA</span></p>
-      <h1 id="hero-title">تجارب مكانية تجسّد هوية العلامة التجارية</h1>
-      <p class="lede">نطوّر المعارض وبيئات الفعاليات والأجنحة المصممة حسب الطلب والحلول الداخلية، وننسّق التصميم والإنتاج والتسليم وفق متطلبات كل مشروع.</p>
-      <ul class="pillars" aria-label="مجالات العمل">
-        <li>المعارض</li><li>إنتاج الفعاليات</li><li>الحلول الداخلية</li><li>البيئات الإبداعية</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#contact">ناقش مشروعك</a>
-        <a class="btn btn-line" href="#work">شاهد الأعمال</a>
-      </div>
-    </div>
+  <div class="hero-slides" aria-hidden="true">
+      <figure class="slide is-on" data-name="الفعاليات والمؤتمرات"><img src="assets/img/h-conf.webp" alt="" fetchpriority="high" width="2200" height="1262"></figure>
+      <figure class="slide" data-name="الصوتيات والمرئيات والإضاءة"><img src="assets/img/h-av.webp" alt="" loading="lazy" width="2200" height="1262"></figure>
+      <figure class="slide" data-name="تجارب العلامة التجارية"><img src="assets/img/h-brand.webp" alt="" loading="lazy" width="2200" height="1262"></figure>
+      <figure class="slide" data-name="تفعيل الرعايات"><img src="assets/img/h-sponsor.webp" alt="" loading="lazy" width="2200" height="1262"></figure>
+      <figure class="slide" data-name="الإعلام والتوثيق"><img src="assets/img/h-media.webp" alt="" loading="lazy" width="2200" height="1262"></figure>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <span class="crop crop-tr" aria-hidden="true"></span><span class="crop crop-tl" aria-hidden="true"></span>
+  <span class="crop crop-br" aria-hidden="true"></span><span class="crop crop-bl" aria-hidden="true"></span>
 
-    <figure class="hero-plate">
-      <svg class="dim dim-top" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M1 4 V20 M599 4 V20 M1 12 H599"/>
-      </svg>
-      <span class="dim-label dim-label-top mono">ELEVATION A</span>
-      <svg class="dim dim-side" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M4 1 H20 M4 399 H20 M12 1 V399"/>
-      </svg>
-            <div class="plate-img">
-        <img src="assets/img/hero.webp" alt="جناح LLumar من تصميم وتنفيذ ACI، بقوس أحمر مضاء وسيارة معروضة في المنتصف" width="1123" height="624" fetchpriority="high">
-      </div>
-      <figcaption class="plate-cap">
-        <span class="mono">PL. 01</span>
-        <span>جناح LLumar — تصميم وتنفيذ</span>
-      </figcaption>
-    </figure>
+  <div class="wrap hero-inner">
+    <p class="eyebrow mono"><span>RIYADH</span><span class="sep">/</span><span>KSA</span></p>
+    <h1 id="hero-title">تجارب مكانية تجسّد هوية العلامة التجارية</h1>
+    <p class="lede">نطوّر المعارض وبيئات الفعاليات والأجنحة المصممة حسب الطلب والحلول الداخلية، وننسّق التصميم والإنتاج والتسليم وفق متطلبات كل مشروع.</p>
+    <div class="hero-actions">
+      <a class="btn btn-blue" href="#contact">ناقش مشروعك</a>
+      <a class="btn btn-ghost" href="#work">شاهد الأعمال</a>
+    </div>
+  </div>
+
+  <div class="wrap hero-foot">
+    <p class="slide-cap"><span class="mono">PL. <b class="slide-num">01</b> / 05</span><span class="slide-name">الفعاليات والمؤتمرات</span></p>
+    <div class="bars" role="tablist" aria-label="صور العرض">
+        <button class="bar is-on" role="tab" aria-label="الفعاليات والمؤتمرات" aria-selected="true"><i></i></button>
+        <button class="bar" role="tab" aria-label="الصوتيات والمرئيات والإضاءة" aria-selected="false"><i></i></button>
+        <button class="bar" role="tab" aria-label="تجارب العلامة التجارية" aria-selected="false"><i></i></button>
+        <button class="bar" role="tab" aria-label="تفعيل الرعايات" aria-selected="false"><i></i></button>
+        <button class="bar" role="tab" aria-label="الإعلام والتوثيق" aria-selected="false"><i></i></button>
+    </div>
   </div>
 </section>
+
+<div class="facts" aria-label="ACI في أرقام من البروفايل">
+  <div class="wrap facts-row">
+    <p><b class="mono">11</b><span>خدمة ضمن منظومة واحدة</span></p>
+    <p><b class="mono">26</b><span>شريك نجاح</span></p>
+    <p><b class="mono">2023–26</b><span>مشاريع منفذة على أرض الواقع</span></p>
+    <ul class="pillars" aria-label="مجالات العمل"><li>المعارض</li><li>إنتاج الفعاليات</li><li>الحلول الداخلية</li><li>البيئات الإبداعية</li></ul>
+  </div>
+</div>
 
 <!-- ============ 01 ABOUT ============ -->
 <section class="section about" id="about" aria-labelledby="about-title">
@@ -133,7 +143,7 @@
 </section>
 
 <!-- ============ 03 SERVICES (index with preview) ============ -->
-<section class="section services" id="services" aria-labelledby="services-title">
+<section class="section services is-dark" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <header class="sec-head">
       <span class="sec-num mono">03</span>
@@ -307,31 +317,50 @@
       </div>
     </div>
 
-    <!-- 4c projects archive -->
+    <!-- 4c projects -->
     <div class="work-block">
       <div class="wb-head">
         <p class="wb-tag mono">4.3</p>
         <h3>المشاريع المنفذة</h3>
+        <p>فعاليات ومعارض ومساحات نُفّذت بين 2023 و2026.</p>
       </div>
-      <ol class="archive">
-        <li class="arc"><span class="arc-y mono">2026</span><span class="arc-t">ذاكرة الجبل</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-jabal.webp"><img src="assets/img/p-jabal.webp" alt="ذاكرة الجبل: ساحة مضاءة ليلًا مع حضور كبير" loading="lazy"></button><button class="g-item" data-full="assets/img/p-jabal2.webp"><img src="assets/img/p-jabal2.webp" alt="ذاكرة الجبل: نفق مضاء بالأزرق بصور على جوانبه" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2026</span><span class="arc-t">استديو الرياض — RT</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-rt.webp"><img src="assets/img/p-rt.webp" alt="استديو الرياض: مسرح وإضاءة وحضور" loading="lazy"></button><button class="g-item" data-full="assets/img/p-rt2.webp"><img src="assets/img/p-rt2.webp" alt="استديو الرياض: بوابة الدخول وضيوف" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2025</span><span class="arc-t">مقهى الإنترنت — KFUPM</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-kfupm.webp"><img src="assets/img/p-kfupm.webp" alt="مقهى الإنترنت: واجهة بإضاءة خضراء" loading="lazy"></button><button class="g-item" data-full="assets/img/p-kfupm2.webp"><img src="assets/img/p-kfupm2.webp" alt="مقهى الإنترنت: قاعة ومسرح" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2025</span><span class="arc-t">زاتكاثون</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-zatcathon.webp"><img src="assets/img/p-zatcathon.webp" alt="زاتكاثون: مؤدّون على عصي طويلة عند بوابات زرقاء" loading="lazy"></button><button class="g-item" data-full="assets/img/p-zatcathon2.webp"><img src="assets/img/p-zatcathon2.webp" alt="زاتكاثون: بوابة خط البداية والمشاركون" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2025</span><span class="arc-t">الأولمبياد الآسيوي للفيزياء</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-apho.webp"><img src="assets/img/p-apho.webp" alt="الأولمبياد الآسيوي للفيزياء: عرض مسرحي بإضاءة ليزر" loading="lazy"></button><button class="g-item" data-full="assets/img/p-apho2.webp"><img src="assets/img/p-apho2.webp" alt="الأولمبياد الآسيوي للفيزياء: عرض على شاشة المسرح" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2024</span><span class="arc-t">تحدي زاتكا</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-zatca.webp"><img src="assets/img/p-zatca.webp" alt="تحدي زاتكا: موقع الفعالية من الأعلى ليلًا" loading="lazy"></button><button class="g-item" data-full="assets/img/p-zatca2.webp"><img src="assets/img/p-zatca2.webp" alt="تحدي زاتكا: سيارة رملية على الصخور" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2023</span><span class="arc-t">مشروع جوتن</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-jotun.webp"><img src="assets/img/p-jotun.webp" alt="مشروع جوتن: مجسّم ضخم مضاء بالوردي ليلًا" loading="lazy"></button><button class="g-item" data-full="assets/img/p-jotun2.webp"><img src="assets/img/p-jotun2.webp" alt="مشروع جوتن: مساحة داخلية بإضاءة وردية" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2023</span><span class="arc-t">دوري FIRST</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-first.webp"><img src="assets/img/p-first.webp" alt="دوري FIRST: قاعة المنافسة وشاشة المؤقت" loading="lazy"></button><button class="g-item" data-full="assets/img/p-first2.webp"><img src="assets/img/p-first2.webp" alt="دوري FIRST: مسرح موسم الطاقة" loading="lazy"></button></span></li>
-        <li class="arc"><span class="arc-y mono">2023</span><span class="arc-t">فعالية بغشة</span>
-          <span class="arc-imgs"><button class="g-item" data-full="assets/img/p-bughsha.webp"><img src="assets/img/p-bughsha.webp" alt="فعالية بغشة: ممرات مضاءة في الصحراء من الأعلى" loading="lazy"></button><button class="g-item" data-full="assets/img/p-bughsha2.webp"><img src="assets/img/p-bughsha2.webp" alt="فعالية بغشة: خيام وإطارات خشبية" loading="lazy"></button></span></li>
+      <ol class="projects">
+        <li class="proj proj-lg">
+          <button class="g-item proj-img" data-full="assets/img/p-jabal2.webp"><img src="assets/img/p-jabal2.webp" alt="ذاكرة الجبل: نفق مضاء بالأزرق بصور على جوانبه" loading="lazy"><img class="alt" src="assets/img/p-jabal.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2026</span><span class="proj-n">ذاكرة الجبل</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-rt.webp"><img src="assets/img/p-rt.webp" alt="استديو الرياض — RT: المسرح والإضاءة والحضور" loading="lazy"><img class="alt" src="assets/img/p-rt2.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2026</span><span class="proj-n">استديو الرياض — RT</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-apho.webp"><img src="assets/img/p-apho.webp" alt="الأولمبياد الآسيوي للفيزياء: عرض مسرحي بإضاءة ليزر" loading="lazy"><img class="alt" src="assets/img/p-apho2.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2025</span><span class="proj-n">الأولمبياد الآسيوي للفيزياء</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-zatcathon2.webp"><img src="assets/img/p-zatcathon2.webp" alt="زاتكاثون: بوابة خط البداية والمشاركون" loading="lazy"><img class="alt" src="assets/img/p-zatcathon.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2025</span><span class="proj-n">زاتكاثون</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-kfupm.webp"><img src="assets/img/p-kfupm.webp" alt="مقهى الإنترنت — KFUPM: واجهة بإضاءة خضراء" loading="lazy"><img class="alt" src="assets/img/p-kfupm2.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2025</span><span class="proj-n">مقهى الإنترنت — KFUPM</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-zatca2.webp"><img src="assets/img/p-zatca2.webp" alt="تحدي زاتكا: سيارة رملية على الصخور" loading="lazy"><img class="alt" src="assets/img/p-zatca.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2024</span><span class="proj-n">تحدي زاتكا</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-jotun.webp"><img src="assets/img/p-jotun.webp" alt="مشروع جوتن: مجسّم ضخم مضاء بالوردي ليلًا" loading="lazy"><img class="alt" src="assets/img/p-jotun2.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2023</span><span class="proj-n">مشروع جوتن</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-first2.webp"><img src="assets/img/p-first2.webp" alt="دوري FIRST: مسرح موسم الطاقة" loading="lazy"><img class="alt" src="assets/img/p-first.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2023</span><span class="proj-n">دوري FIRST</span></p>
+        </li>
+        <li class="proj">
+          <button class="g-item proj-img" data-full="assets/img/p-bughsha2.webp"><img src="assets/img/p-bughsha2.webp" alt="فعالية بغشة: ممرات مضاءة في الصحراء من الأعلى" loading="lazy"><img class="alt" src="assets/img/p-bughsha.webp" alt="" loading="lazy"></button>
+          <p class="proj-meta"><span class="mono">2023</span><span class="proj-n">فعالية بغشة</span></p>
+        </li>
       </ol>
     </div>
   </div>
@@ -390,12 +419,33 @@
       <span class="sec-num mono">07</span>
       <h2 id="partners-title">شركاء النجاح</h2>
     </header>
-    <ul class="partner-list reveal" lang="en" dir="ltr">
-      <li>MBC Group</li><li>Netflix</li><li>Rotana</li><li>Almarai</li><li>Sadaf Media Productions</li>
-      <li>Tamimi Markets</li><li>Real Estate Development Fund</li><li>Tanmiah</li><li>SAMIR</li><li>weber — Saint-Gobain</li>
-      <li>Ardmac</li><li>LWK + Partners</li><li>Grupo TYPSA</li><li>Mohamed Talaat Architects</li><li>Advanced Vision for Civil Engineering</li>
-      <li>Aiuken Cybersecurity</li><li>Horizon</li><li>Moments</li><li>Elite Middle East</li><li>isBIM</li>
-      <li>S&amp;P Architektura Krajobrazu</li><li>Köppen</li><li>Dari Investment</li><li>Marine Gate</li><li>The PRO Company</li><li>NEXA</li>
+    <ul class="logo-grid reveal">
+      <li><img src="assets/img/partners/mbc.webp" alt="MBC Group" loading="lazy"></li>
+      <li><img src="assets/img/partners/netflix.webp" alt="Netflix" loading="lazy"></li>
+      <li><img src="assets/img/partners/rotana.webp" alt="Rotana" loading="lazy"></li>
+      <li><img src="assets/img/partners/almarai.webp" alt="Almarai" loading="lazy"></li>
+      <li><img src="assets/img/partners/smp.webp" alt="Sadaf Media Productions" loading="lazy"></li>
+      <li><img src="assets/img/partners/tamimi.webp" alt="Tamimi Markets" loading="lazy"></li>
+      <li><img src="assets/img/partners/redf.webp" alt="صندوق التنمية العقارية" loading="lazy"></li>
+      <li><img src="assets/img/partners/tanmiah.webp" alt="Tanmiah" loading="lazy"></li>
+      <li><img src="assets/img/partners/samir.webp" alt="SAMIR" loading="lazy"></li>
+      <li><img src="assets/img/partners/weber.webp" alt="weber Saint-Gobain" loading="lazy"></li>
+      <li><img src="assets/img/partners/ardmac.webp" alt="Ardmac" loading="lazy"></li>
+      <li><img src="assets/img/partners/lwk.webp" alt="LWK + Partners" loading="lazy"></li>
+      <li><img src="assets/img/partners/typsa.webp" alt="Grupo TYPSA" loading="lazy"></li>
+      <li><img src="assets/img/partners/talaat.webp" alt="Mohamed Talaat Architects" loading="lazy"></li>
+      <li><img src="assets/img/partners/advvision.webp" alt="Advanced Vision for Civil Engineering" loading="lazy"></li>
+      <li><img src="assets/img/partners/aiuken.webp" alt="Aiuken Cybersecurity" loading="lazy"></li>
+      <li><img src="assets/img/partners/horizon.webp" alt="Horizon" loading="lazy"></li>
+      <li><img src="assets/img/partners/moments.webp" alt="Moments" loading="lazy"></li>
+      <li><img src="assets/img/partners/elite.webp" alt="Elite Middle East" loading="lazy"></li>
+      <li><img src="assets/img/partners/isbim.webp" alt="isBIM" loading="lazy"></li>
+      <li><img src="assets/img/partners/sp.webp" alt="S&amp;P Architektura Krajobrazu" loading="lazy"></li>
+      <li><img src="assets/img/partners/koppen.webp" alt="Köppen" loading="lazy"></li>
+      <li><img src="assets/img/partners/dari.webp" alt="Dari Investment" loading="lazy"></li>
+      <li><img src="assets/img/partners/marinegate.webp" alt="Marine Gate" loading="lazy"></li>
+      <li><img src="assets/img/partners/procompany.webp" alt="The PRO Company" loading="lazy"></li>
+      <li><img src="assets/img/partners/nexa.webp" alt="NEXA" loading="lazy"></li>
     </ul>
   </div>
 </section>
