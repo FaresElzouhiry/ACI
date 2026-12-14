@@ -1,0 +1,127 @@
+(() => {
+  const doc = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  doc.classList.remove('no-js');
+  requestAnimationFrame(() => doc.classList.add('is-ready'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* header border + mobile menu */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const nav = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav-toggle');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* highlight the nav item for the section in view */
+  const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const link = links.get(e.target.id);
+      if (link && e.isIntersecting) {
+        links.forEach(l => l.classList.remove('is-active'));
+        if (!link.parentElement.classList.contains('nav-cta')) link.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  /* reveal on scroll */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('is-in'));
+  } else {
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); ro.unobserve(e.target); } });
+    }, { threshold: .15 });
+    reveals.forEach(el => ro.observe(el));
+  }
+
+  /* services: one sticky preview frame that follows the active row */
+  const frame = document.querySelector('.svc-frame');
+  const frameNum = document.querySelector('.svc-frame-num');
+  const rows = [...document.querySelectorAll('.svc')];
+  const cache = new Map();
+  let current = null;
+
+  const show = row => {
+    if (row === current) return;
+    current = row;
+    rows.forEach(r => r.classList.toggle('is-active', r === row));
+    frameNum.textContent = row.querySelector('.svc-n').textContent;
+    const key = row.dataset.img;
+    let img = cache.get(key);
+    if (!img) {
+      img = frame.querySelector(`img[data-key="${key}"]`) || new Image();
+      if (!img.dataset.key) {
+        img.src = `assets/img/${key}.webp`;
+        img.alt = '';
+        img.dataset.key = key;
+        frame.appendChild(img);
+      }
+      cache.set(key, img);
+    }
+    frame.querySelectorAll('img').forEach(i => i.classList.toggle('is-on', i === img));
+  };
+
+  const firstImg = frame.querySelector('img');
+  cache.set('s-conf', firstImg);
+  firstImg.dataset.key = 's-conf';
+  show(rows[0]);
+
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => show(r));
+    r.tabIndex = 0;
+    r.addEventListener('focus', () => show(r));
+  });
+  const rowObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) show(e.target); });
+  }, { rootMargin: '-48% 0px -48% 0px' });
+  rows.forEach(r => rowObs.observe(r));
+
+  /* lightbox */
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  const boxCap = box.querySelector('.lb-cap');
+  document.querySelectorAll('.g-item').forEach(btn => {
+    const img = btn.querySelector('img');
+    btn.setAttribute('aria-label', 'تكبير: ' + img.alt);
+    btn.addEventListener('click', () => {
+      boxImg.src = btn.dataset.full || img.src;
+      boxImg.alt = img.alt;
+      boxCap.textContent = img.alt;
+      if (typeof box.showModal === 'function') box.showModal();
+      else window.open(boxImg.src, '_blank');
+    });
+  });
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+  /* project brief -> email draft */
+  const form = document.getElementById('brief');
+  const err = form.querySelector('.form-error');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name.trim() || !d.msg.trim()) { err.hidden = false; return; }
+    err.hidden = true;
+    const subject = `ملخص مشروع — ${d.type}${d.org ? ' — ' + d.org : ''}`;
+    const lines = [`الاسم: ${d.name}`];
+    if (d.org) lines.push(`الجهة: ${d.org}`);
+    lines.push(`نوع المشروع: ${d.type}`);
+    if (d.date) lines.push(`الموعد المتوقع: ${d.date}`);
+    lines.push('', d.msg);
+    const body = lines.join('\n');
+    window.location.href = `mailto:info@aci-event.sa?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+})();
