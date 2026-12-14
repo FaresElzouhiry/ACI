@@ -1,0 +1,10 @@
+/* design switcher, shared by all three models (review only) */
+.model-switch {
+  position: fixed; z-index: 60; bottom: 16px; left: 16px; display: flex; gap: 2px; padding: 4px;
+  background: rgba(10,10,11,.88); border: 1px solid rgba(201,162,75,.45); border-radius: 99px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); direction: ltr;
+  font: 800 13px/1 "Montserrat", system-ui, sans-serif;
+}
+.model-switch a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #E9E4DA; text-decoration: none; }
+.model-switch a:hover { color: #E0C27E; }
+.model-switch a[aria-current] { background: #C9A24B; color: #0A0A0B; }
