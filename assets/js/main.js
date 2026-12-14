@@ -38,6 +38,13 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
+  /* contact background photo: fetch only when the section gets close */
+  const contact = document.getElementById('contact');
+  if ('IntersectionObserver' in window) {
+    const co = new IntersectionObserver(es => { if (es[0].isIntersecting) { contact.classList.add('has-bg'); co.disconnect(); } }, { rootMargin: '600px 0px' });
+    co.observe(contact);
+  } else contact.classList.add('has-bg');
+
   /* reveal on scroll */
   const reveals = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
@@ -69,8 +76,10 @@
     bars[at].classList.add('is-on');
     slideNum.textContent = String(at + 1).padStart(2, '0');
     slideName.textContent = slides[at].dataset.name;
-    const next = slides[(at + 1) % slides.length].querySelector('img');
-    if (next.loading === 'lazy') next.loading = 'eager';
+    [slides[at], slides[(at + 1) % slides.length]].forEach(sl => {
+      const im = sl.querySelector('img');
+      if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.removeAttribute('data-srcset'); }
+    });
     if (!reduce) { clearTimeout(timer); timer = setTimeout(() => go(at + 1), SLIDE_MS); }
   };
   bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
