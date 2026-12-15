@@ -1,5 +1,6 @@
 (() => {
   const doc = document.documentElement;
+  const EN = doc.lang === 'en';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   doc.classList.remove('no-js');
@@ -136,7 +137,7 @@
   const boxCap = box.querySelector('.lb-cap');
   document.querySelectorAll('.g-item').forEach(btn => {
     const img = btn.querySelector('img');
-    btn.setAttribute('aria-label', 'تكبير: ' + img.alt);
+    btn.setAttribute('aria-label', (EN ? 'Enlarge: ' : 'تكبير: ') + img.alt);
     btn.addEventListener('click', () => {
       boxImg.src = btn.dataset.full || img.src;
       boxImg.alt = img.alt;
@@ -156,11 +157,14 @@
     const d = Object.fromEntries(new FormData(form));
     if (!d.name.trim() || !d.msg.trim()) { err.hidden = false; return; }
     err.hidden = true;
-    const subject = `ملخص مشروع — ${d.type}${d.org ? ' — ' + d.org : ''}`;
-    const lines = [`الاسم: ${d.name}`];
-    if (d.org) lines.push(`الجهة: ${d.org}`);
-    lines.push(`نوع المشروع: ${d.type}`);
-    if (d.date) lines.push(`الموعد المتوقع: ${d.date}`);
+    const L = EN
+      ? { s: 'Project brief', n: 'Name', o: 'Organisation', t: 'Project type', d: 'Expected date' }
+      : { s: 'ملخص مشروع', n: 'الاسم', o: 'الجهة', t: 'نوع المشروع', d: 'الموعد المتوقع' };
+    const subject = `${L.s} — ${d.type}${d.org ? ' — ' + d.org : ''}`;
+    const lines = [`${L.n}: ${d.name}`];
+    if (d.org) lines.push(`${L.o}: ${d.org}`);
+    lines.push(`${L.t}: ${d.type}`);
+    if (d.date) lines.push(`${L.d}: ${d.date}`);
     lines.push('', d.msg);
     const body = lines.join('\n');
     window.location.href = `mailto:info@aci-event.sa?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
