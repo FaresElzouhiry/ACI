@@ -167,6 +167,6 @@
     if (d.date) lines.push(`${L.d}: ${d.date}`);
     lines.push('', d.msg);
     const body = lines.join('\n');
-    window.location.href = `mailto:info@aci-event.sa?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:info@acim-event.sa?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();

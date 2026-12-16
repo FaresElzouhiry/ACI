@@ -390,7 +390,7 @@ button { font: inherit; color: inherit; }
 /* ---------- footer ---------- */
 .site-footer { background: #070E26; color: #8C96B2; padding-block: 36px; font-size: 14px; }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.footer-row img { width: 140px; }
+.footer-row img { width: 160px; }
 .footer-row .mono { font-size: 12px; }
 
 /* ---------- lightbox ---------- */
