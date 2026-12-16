@@ -1,10 +1,11 @@
-/* Flora & More — page behaviour: language, menu, pinned process, time of day, brief form */
+/* Flora & More — language, header, video loading, process steps, brief form */
 (function () {
   'use strict';
   var root = document.documentElement;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
   /* ---------------- language ---------------- */
   var EN = {
@@ -15,20 +16,19 @@
     'nav.about': 'About',
     'nav.services': 'Services',
     'nav.process': 'How we work',
-    'nav.gallery': 'Inspiration',
     'nav.contact': 'Contact',
     'cta.header': 'Let’s talk about your space',
     'hero.eyebrow': 'Planting · Afforestation · Landscape',
-    'hero.title': 'Spaces that breathe, <span class="nowrap">and grow with you.</span>',
+    'hero.title': 'Spaces that breathe,<br>and grow with you.',
     'hero.sub': 'From the first seedling to the final detail, we craft green spaces closer to nature and more in tune with your day.',
     'hero.cta1': 'Start your space’s story',
-    'hero.cta2': 'Watch your garden grow',
-    'hint.drag': 'Drag to turn the garden',
-    'hint.scroll': 'Scroll down',
+    'hero.cta2': 'Explore our services',
+    'hero.meter': 'From seed to first leaf',
+    'hero.replay': 'Replay the video',
     'about.eyebrow': 'About Flora & More',
-    'about.title': 'We believe every space has a story worth blooming.',
+    'about.t1': 'We believe every space',
+    'about.t2': 'has a story worth blooming.',
     'about.body': 'Flora & More is a company specialised in planting, afforestation and landscaping. We care for every detail of a place from the very first idea, and shape it into outdoor spaces that bring together the beauty of nature and the needs of everyday life.',
-    'about.quote': 'We plant beauty, and let nature tell the story.',
     'p1.t': 'Beauty that starts with a considered choice',
     'p1.d': 'We choose plants and trees that suit the place and its nature, so the space stays beautiful and grows with you.',
     'p2.t': 'A green space, your way',
@@ -44,6 +44,7 @@
     's2.d': 'Choosing where trees go, arranging and planting them to give your spaces shade and a green presence.',
     's3.t': 'Planting works',
     's3.d': 'Arranging beds, choosing plants and placing them to add variety and life to the scene.',
+    'band.quote': 'We plant beauty,<br>and let nature tell the story.',
     'proc.eyebrow': 'Clear steps, a result closer to your vision',
     'proc.title': 'From a small idea to a space that grows.',
     'proc.body': 'Every project has a beginning, and every detail has its place. We walk with you step by step until the picture is complete.',
@@ -55,28 +56,8 @@
     'st3.d': 'We turn the agreed concept into a real, tangible space.',
     'st4.t': 'We hand over the details',
     'st4.d': 'We review the work and finish the final touches with care.',
-    'proc.hint': 'Keep scrolling and watch the space come together',
-    'tod.eyebrow': 'Your space, all day long',
-    'tod.title': 'Lovely by morning, magical by night.',
-    'tod.body': 'Design that thinks about the place morning and evening: shade by day, warmth at sunset, and soft light to finish the evening.',
-    'tod.group': 'Choose the time of day',
-    'tod.day': 'Morning',
-    'tod.dusk': 'Sunset',
-    'tod.night': 'Night',
-    'gal.eyebrow': 'Inspiring spaces',
-    'gal.title': 'Ideas that grow and leave a mark.',
-    'gal.body': 'Visual concepts to inspire the shape of your next space.',
-    'gal.tag': '3D concept',
-    'g1.t': 'Residential garden',
-    'g1.d': 'Outdoor design & styling',
-    'g1.alt': '3D concept of a residential garden with a pool and palms at sunset',
-    'g2.t': 'Spaces that welcome everyone',
-    'g2.d': 'Tree planting & entrance styling',
-    'g2.alt': '3D concept of an entrance path between cypress trees and lawn',
-    'g3.t': 'A courtyard with a natural feel',
-    'g3.d': 'Planting & garden styling',
-    'g3.alt': '3D concept of an outdoor seating area under a timber pergola at night',
-    'gal.note': 'Illustrative 3D concepts, not documentation of completed projects.',
+    'dusk.title': 'A green space your way,<br>from morning till late at night.',
+    'dusk.cta': 'Start your space’s story',
     'ct.eyebrow': 'The first step is a conversation',
     'ct.title': 'Have a space? Let’s watch it bloom.',
     'ct.body': 'We welcome your questions about planting, afforestation and landscaping. Tell us about the space you would like to grow.',
@@ -103,7 +84,7 @@
     'ft.preview': 'Preview version'
   };
   var META = {
-    ar: { title: 'فلورا آندمور | Flora & More — زراعة وتشجير ولاندسكيب', desc: $('meta[name="description"]').content },
+    ar: { title: document.title, desc: $('meta[name="description"]').content },
     en: { title: 'Flora & More | Planting, Afforestation & Landscape', desc: 'Flora & More is a company specialised in planting, afforestation and landscaping. From the first seedling to the final detail, we craft green spaces closer to nature.' }
   };
   var textNodes = $$('[data-i18n]');
@@ -130,13 +111,12 @@
     if (save) { try { localStorage.setItem('flora-lang', en ? 'en' : 'ar'); } catch (e) {} }
     var url = new URL(location.href);
     if (url.searchParams.has('lang')) { url.searchParams.set('lang', en ? 'en' : 'ar'); history.replaceState(null, '', url); }
-    window.dispatchEvent(new Event('flora:lang'));
   }
   langBtn.addEventListener('click', function () { setLang(root.lang === 'en' ? 'ar' : 'en', true); });
   if (root.lang === 'en') setLang('en', false); else root.classList.remove('lang-pending');
 
   /* ---------------- header + menu ---------------- */
-  var header = $('.site-header'), menu = $('#menu');
+  var header = $('.site-header'), menu = $('#menu'), darkZones = $$('[data-dark]');
   function closeMenu() { root.classList.remove('nav-open'); menu.setAttribute('aria-expanded', 'false'); }
   menu.addEventListener('click', function () {
     var open = !root.classList.contains('nav-open');
@@ -147,27 +127,11 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', function (e) { if (root.classList.contains('nav-open') && !e.target.closest('.site-header')) closeMenu(); });
 
-  /* ---------------- pinned process steps ---------------- */
-  var proc = $('#process'), steps = $$('.step', proc), bar = $('.progress-bar', proc), curStep = -1;
-  var darkZones = $$('[data-header="dark"]'), todEl = $('#tod');
-  function headerTheme() {
+  function onScroll() {
     var y = header.offsetHeight / 2, dark = false;
     darkZones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.top <= y && r.bottom >= y) dark = true; });
-    if (todEl.dataset.tod === 'night') { var t = todEl.getBoundingClientRect(); if (t.top <= y && t.bottom >= y) dark = true; }
     header.classList.toggle('is-dark', dark);
-  }
-  function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 24);
-    headerTheme();
-    var r = proc.getBoundingClientRect(), span = r.height - window.innerHeight;
-    var p = Math.min(1, Math.max(0, -r.top / span));
-    var step = Math.min(3, Math.floor(p * 4));
-    if (step !== curStep) {
-      curStep = step;
-      proc.dataset.step = step;
-      steps.forEach(function (s, i) { s.classList.toggle('is-active', i === step); s.classList.toggle('is-done', i < step); });
-    }
-    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
@@ -177,38 +141,100 @@
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
-  /* ---------------- time of day ---------------- */
-  var tod = $('#tod'), todBtns = $$('[data-tod-btn]', tod), order = ['day', 'dusk', 'night'], picked = false, timer = null;
-  function setTod(name) {
-    tod.dataset.tod = name;
-    todBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.todBtn === name)); });
-    window.dispatchEvent(new CustomEvent('flora:tod', { detail: name }));
-    headerTheme();
+  /* ---------------- helpers ---------------- */
+  function load(v) {
+    if (!v.dataset.src) return;
+    v.src = v.dataset.src;
+    v.removeAttribute('data-src');
+    v.preload = 'auto';
   }
-  todBtns.forEach(function (b) {
-    b.addEventListener('click', function () { picked = true; clearInterval(timer); setTod(b.dataset.todBtn); });
+  function play(v) {
+    if (reduce) return;
+    load(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  /* ---------------- hero video ---------------- */
+  var hero = $('#hero'), hv = $('#hero-video'), meter = $('#meter'), replay = $('#replay');
+  var portrait = window.matchMedia('(max-aspect-ratio: 4/5)').matches && window.innerWidth < 820;
+  hv.poster = portrait ? 'assets/video/hero-m.jpg' : 'assets/video/hero.jpg';
+  hv.src = portrait ? 'assets/video/hero-m.mp4' : 'assets/video/hero.mp4';
+  requestAnimationFrame(function () { hero.classList.add('is-in'); });
+
+  var heroVisible = true;
+  function tick() {
+    if (hv.duration) meter.style.transform = 'scaleX(' + Math.min(1, hv.currentTime / hv.duration).toFixed(4) + ')';
+    if (!hv.paused && !hv.ended) requestAnimationFrame(tick);
+  }
+  hv.addEventListener('play', function () { hero.classList.remove('is-ended'); requestAnimationFrame(tick); });
+  hv.addEventListener('ended', function () { hero.classList.add('is-ended'); meter.style.transform = 'scaleX(1)'; });
+  replay.addEventListener('click', function () {
+    hv.currentTime = 0;
+    var p = hv.play(); if (p && p.catch) p.catch(function () {});
   });
-  if ('IntersectionObserver' in window) {
+  if (reduce) {
+    hero.classList.add('is-ended');
+  } else {
+    var p0 = hv.play(); if (p0 && p0.catch) p0.catch(function () { hero.classList.add('is-ended'); });
+  }
+  if (hasIO) {
     new IntersectionObserver(function (es) {
-      clearInterval(timer);
-      if (es[0].isIntersecting && !picked && !reduce) {
-        timer = setInterval(function () { setTod(order[(order.indexOf(tod.dataset.tod) + 1) % 3]); }, 4200);
-      }
-    }, { threshold: 0.3 }).observe(tod);
+      heroVisible = es[0].isIntersecting;
+      if (!heroVisible && !hv.paused) { hv.pause(); hv.dataset.resume = '1'; }
+      else if (heroVisible && hv.dataset.resume) { delete hv.dataset.resume; var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
+    }).observe(hero);
   }
 
-  /* ---------------- drag hint ---------------- */
-  $$('[data-drag]').forEach(function (z) {
-    z.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.target.closest('a,button')) setTimeout(function () { root.classList.add('dragged'); }, 600); });
-  });
+  /* ---------------- lazy section videos ---------------- */
+  var lazy = $$('video[data-src]').filter(function (v) { return !v.closest('.proc-media'); });
+  if (hasIO) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) play(v);
+        else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '160px 0px' });
+    lazy.forEach(function (v) { vio.observe(v); });
+  } else {
+    lazy.forEach(load);
+  }
 
-  /* ---------------- 3D status ---------------- */
-  var fallbackTimer = setTimeout(function () { if (!root.classList.contains('garden-ready')) root.classList.add('no-webgl'); }, 7000);
-  window.addEventListener('garden:ready', function () { clearTimeout(fallbackTimer); root.classList.remove('no-webgl'); });
+  /* ---------------- process: active step + sticky media ---------------- */
+  var stage = $('.proc-media'), stageVids = $$('video', stage), steps = $$('.step'), procN = $('#proc-n');
+  var cur = 0, stageVisible = false;
+  function syncStage() {
+    stageVids.forEach(function (v, i) {
+      var on = i === cur;
+      v.classList.toggle('is-on', on);
+      if (on && stageVisible) play(v);
+      else if (!v.paused) v.pause();
+    });
+  }
+  function setStep(i) {
+    if (i === cur) return;
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    procN.textContent = '0' + (i + 1);
+    syncStage();
+    // warm the next clip so the crossfade has frames
+    if (stageVids[i + 1] && stageVisible) load(stageVids[i + 1]);
+  }
+  if (hasIO) {
+    new IntersectionObserver(function (es) {
+      stageVisible = es[0].isIntersecting;
+      syncStage();
+    }, { rootMargin: '120px 0px' }).observe(stage);
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setStep(+e.target.dataset.step); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { sio.observe(s); });
+  }
 
   /* ---------------- reveal ---------------- */
   var revealEls = $$('[data-reveal]');
-  if ('IntersectionObserver' in window && !reduce) {
+  if (hasIO && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
